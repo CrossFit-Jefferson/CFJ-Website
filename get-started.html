@@ -83,95 +83,89 @@
           <h2 style="font-size: clamp(1.6rem, 3vw, 2.2rem);">Tell us a bit about you.</h2>
           <p class="muted mb-6">We'll text you back within a business day to schedule your free intro.</p>
 
-          <!--
-            ⚠️ FORM SETUP:
-            Replace `action` below with your form handler:
-              - Formspree:   https://formspree.io/f/YOUR_FORM_ID
-              - Netlify:     add `data-netlify="true"` and `name="free-intro"` to <form>
-              - Custom:      any HTTPS endpoint that accepts POST
-            Currently the form is wired to Formspree-style. Replace the URL.
-          -->
-          <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" id="freeIntroForm" novalidate>
+          <!-- Wodify Lead Form 2.0 (generated in Wodify: People > Settings > Lead).
+               Field names and the hidden inputs below must match what Wodify generated.
+               If the form is regenerated in Wodify, copy the new hidden values (emailConfig, apikey, sitekey) here. -->
+          <form action="https://app-api.wodify.com/Lead_API/rest/form/submit" accept-charset="UTF-8" method="POST" id="wodifyLeadForm" name="wodifyLeadForm" novalidate>
             <div class="field-row">
               <div class="field">
-                <label for="firstName">First name <span class="req">*</span></label>
-                <input type="text" id="firstName" name="firstName" required autocomplete="given-name">
+                <label for="first_name">First name <span class="req">*</span></label>
+                <input type="text" id="first_name" name="first_name" maxlength="50" required autocomplete="given-name">
+                <span class="field-error" id="errorfirst_name" hidden>Please enter your first name.</span>
               </div>
               <div class="field">
-                <label for="lastName">Last name <span class="req">*</span></label>
-                <input type="text" id="lastName" name="lastName" required autocomplete="family-name">
+                <label for="last_name">Last name <span class="req">*</span></label>
+                <input type="text" id="last_name" name="last_name" maxlength="50" required autocomplete="family-name">
+                <span class="field-error" id="errorlast_name" hidden>Please enter your last name.</span>
               </div>
             </div>
 
             <div class="field-row">
               <div class="field">
                 <label for="email">Email <span class="req">*</span></label>
-                <input type="email" id="email" name="email" required autocomplete="email">
+                <input type="email" id="email" name="email" maxlength="250" required autocomplete="email">
+                <span class="field-error" id="erroremail" hidden>Please enter a valid email address.</span>
               </div>
               <div class="field">
                 <label for="phone">Phone <span class="req">*</span></label>
-                <input type="tel" id="phone" name="phone" required autocomplete="tel">
+                <input type="tel" id="phone" name="phone" maxlength="20" required autocomplete="tel" inputmode="tel" placeholder="(706) 555-1234">
+                <span class="field-error" id="errorphone" hidden>Please enter a 10 digit phone number.</span>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="dateofbirth">Date of birth <span class="req">*</span></label>
+                <input type="date" id="dateofbirth" name="dateofbirth" required autocomplete="bday">
+                <span class="field-error" id="errordateofbirth" hidden>Please enter your date of birth.</span>
+              </div>
+              <div class="field">
+                <label for="leadsource">How did you hear about us?</label>
+                <select id="leadsource" name="leadsource">
+                  <option value="0">Pick one…</option>
+                  <option value="345297">Friend/Family</option>
+                  <option value="345298">Facebook</option>
+                  <option value="345299">Google/Search Engine</option>
+                  <option value="345300">SMS</option>
+                  <option value="345301">Online Sales</option>
+                  <option value="345302">Other</option>
+                </select>
               </div>
             </div>
 
             <div class="field">
-              <label for="goal">What's your #1 goal? <span class="req">*</span></label>
-              <select id="goal" name="goal" required>
-                <option value="">Pick one…</option>
-                <option>Lose weight / improve body composition</option>
-                <option>Build strength</option>
-                <option>Get back in shape after a break</option>
-                <option>Train for Hyrox / a race</option>
-                <option>General health &amp; longevity</option>
-                <option>Functional Bodybuilding</option>
-                <option>Not sure yet</option>
-              </select>
+              <label for="referredby">Referred by a member? Who?</label>
+              <input type="text" id="referredby" name="referredby" maxlength="1000">
             </div>
 
-            <div class="field">
-              <label for="experience">Fitness experience</label>
-              <select id="experience" name="experience">
-                <option value="">Optional…</option>
-                <option>New to fitness</option>
-                <option>Been a long time since I've trained</option>
-                <option>Train regularly, new to CrossFit</option>
-                <option>Experienced CrossFitter</option>
-                <option>Athlete / competitor</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label for="timing">When do you want to start?</label>
-              <select id="timing" name="timing">
-                <option value="">Optional…</option>
-                <option>This week</option>
-                <option>Within 2 weeks</option>
-                <option>Within a month</option>
-                <option>Just exploring</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label for="notes">Anything else?</label>
-              <textarea id="notes" name="notes" placeholder="Injuries, scheduling notes, questions for the coach…"></textarea>
-            </div>
+            <!-- Optional fields Wodify includes; kept hidden to keep the form short -->
+            <input type="hidden" name="city" value="">
+            <input type="hidden" name="state" value="0">
 
             <label class="checkbox">
-              <input type="checkbox" name="contactConsent" required>
-              <span>I'm OK with CrossFit Jefferson reaching out by text, email, or phone to schedule my free intro.</span>
+              <input type="checkbox" id="subscribe_sms_transactional" name="subscribe_sms_transactional" value="true">
+              <span>Text me account alerts, reminders, and service updates</span>
             </label>
+            <label class="checkbox">
+              <input type="checkbox" id="subscribe_sms_marketing" name="subscribe_sms_marketing" value="true">
+              <span>Text me offers, discounts, and product announcements</span>
+            </label>
+            <p class="small muted" style="margin-bottom: var(--s-4);">Message frequency varies. Message and data rates may apply. Reply HELP for help and STOP to cancel. <a href="https://crossfitjefferson.wodify.com/OnlineSalesPage/Main?q=TermsOfService" target="_blank" rel="noopener">Terms of Service</a> | <a href="https://crossfitjefferson.wodify.com/OnlineSalesPage/Main?q=PrivacyPolicy" target="_blank" rel="noopener">Privacy Policy</a></p>
 
-            <!-- Honeypot (anti-spam, leave hidden) -->
-            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+            <div class="field">
+              <div class="g-recaptcha" data-sitekey="6Lf-eJ8pAAAAAIK3jMNed7VtoN8oNKL8Rp_8Cpmv" data-callback="callbackFunc"></div>
+              <span class="field-error" id="errorCAPTCHA" hidden>Please check the "I'm not a robot" box.</span>
+            </div>
 
-            <button type="submit" class="btn btn-primary btn-lg btn-arrow full-width" style="justify-content: center;">Send My Request</button>
+            <input type="hidden" id="emailConfig" name="emailConfig" value="W3siZmllbGQiOiJmaXJzdF9uYW1lIiwicmVxdWlyZWQiOnRydWV9LHsiZmllbGQiOiJsYXN0X25hbWUiLCJyZXF1aXJlZCI6dHJ1ZX0seyJmaWVsZCI6ImVtYWlsIiwicmVxdWlyZWQiOnRydWV9LHsiZmllbGQiOiJwaG9uZSIsInJlcXVpcmVkIjp0cnVlfSx7ImZpZWxkIjoiY2l0eSJ9LHsiZmllbGQiOiJzdGF0ZSJ9LHsiZmllbGQiOiJkYXRlb2ZiaXJ0aCIsInJlcXVpcmVkIjp0cnVlfSx7ImZpZWxkIjoic3Vic2NyaWJlX3NtcyJ9LHsiZmllbGQiOiJsZWFkc291cmNlIn0seyJmaWVsZCI6InJlZmVycmVkYnkifV0=">
+            <input type="hidden" id="recaptcha_response_field" name="recaptcha_response_field" value="manual_challenge">
+            <input type="hidden" id="usecaptcha" name="usecaptcha" value="true">
+            <input type="hidden" name="redirecturl" value="https://crossfit-jefferson.github.io/CFJ-Website/thanks.html">
+            <input type="hidden" name="apikey" value="Gd07N1H5rb">
+
+            <button type="submit" id="leadFormSubmit" class="btn btn-primary btn-lg btn-arrow full-width" style="justify-content: center;">Send My Request</button>
             <p class="small text-center mt-4">We respect your time. No spam and no sales calls. Just a coach reaching out to set up your visit.</p>
           </form>
-
-          <!-- Success message (hidden until JS shows it) -->
-          <div id="freeIntroSuccess" hidden style="background: var(--paper-2); border-radius: var(--radius); padding: var(--s-5); text-align: center; margin-top: var(--s-4);">
-            <h3 style="color: var(--brand);">Got it!</h3>
-            <p class="muted">A coach will text you within a business day to lock in a time. Keep an eye on your phone, and check your spam folder just in case.</p>
           </div>
         </div>
       </div>
@@ -218,34 +212,51 @@
 </footer>
 
 <script src="assets/js/main.js" defer></script>
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
 <script>
-  // Lightweight client-side: show success message if Formspree returns OK via fetch.
-  const form = document.getElementById('freeIntroForm');
-  const successEl = document.getElementById('freeIntroSuccess');
-  if (form) {
-    form.addEventListener('submit', async (e) => {
-      // If endpoint hasn't been configured yet, fall through to default browser behavior.
-      const action = form.getAttribute('action') || '';
-      if (action.includes('YOUR_FORM_ID')) return;
-      e.preventDefault();
-      const fd = new FormData(form);
-      try {
-        const res = await fetch(action, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' }});
-        if (res.ok) {
-          form.hidden = true;
-          successEl.hidden = false;
-          successEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        } else {
-          alert('Something went wrong. Please try again or call the gym directly.');
-        }
-      } catch (err) {
-        alert('Network error. Please try again.');
-      }
-    });
+  // Wodify lead form: validation adapted from Wodify's generated code.
+  var reCaptchaValidated = false;
+  function callbackFunc(token) {
+    document.getElementById('recaptcha_response_field').value = token;
+    reCaptchaValidated = !!token;
+    if (token) document.getElementById('errorCAPTCHA').hidden = true;
   }
+  (function () {
+    var form = document.getElementById('wodifyLeadForm');
+    if (!form) return;
+    var reEmail = /^[^\s@<>()\[\],;:"]+@[^\s@<>()\[\],;:"]+\.[a-zA-Z]{2,}$/;
+    function show(id, bad) { document.getElementById(id).hidden = !bad; return !bad; }
+
+    form.addEventListener('submit', function (e) {
+      var ok = true;
+      ['first_name', 'last_name'].forEach(function (n) {
+        form[n].value = form[n].value.trim();
+        ok = show('error' + n, form[n].value === '') && ok;
+      });
+      form.email.value = form.email.value.trim();
+      ok = show('erroremail', !reEmail.test(form.email.value)) && ok;
+      var digits = form.phone.value.replace(/[^0-9]/g, '');
+      if (digits.length === 11 && digits.charAt(0) === '1') digits = digits.slice(1);
+      ok = show('errorphone', digits.length !== 10) && ok;
+      ok = show('errordateofbirth', form.dateofbirth.value === '') && ok;
+      ok = show('errorCAPTCHA', !reCaptchaValidated) && ok;
+
+      if (!ok) {
+        e.preventDefault();
+        var firstErr = form.querySelector('.field-error:not([hidden])');
+        if (firstErr) firstErr.parentNode.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      form.phone.value = digits;
+      // Send people to our thank-you page on whatever domain the site is served from.
+      form.redirecturl.value = new URL('thanks.html', location.href).href;
+      document.getElementById('leadFormSubmit').disabled = true;
+    });
+  })();
 </script>
 
 <style>
+  .field-error { color: #cc2626; font-size: 0.82rem; font-weight: 600; }
   @media (max-width: 980px) {
     section .grid[style*="grid-template-columns: 1fr 1.2fr"] {
       grid-template-columns: 1fr !important;
