@@ -143,9 +143,10 @@
             <input type="hidden" name="state" value="0">
 
             <label class="checkbox">
-              <input type="checkbox" id="subscribe_sms_transactional" name="subscribe_sms_transactional" value="true">
-              <span>It's OK for CrossFit Jefferson to contact me by text or phone call.</span>
+              <input type="checkbox" id="subscribe_sms_transactional" name="subscribe_sms_transactional" value="true" required>
+              <span>It's OK for CrossFit Jefferson to contact me by text or phone call. <span class="req" style="color: var(--brand);">*</span></span>
             </label>
+            <p class="field-error" id="errorsms" hidden style="margin: -0.5rem 0 var(--s-4);">Please check this box so we can reach you about your free intro.</p>
             <p class="small muted" style="margin-bottom: var(--s-4);">Message frequency varies. Message and data rates may apply. Reply HELP for help and STOP to cancel. <a href="https://crossfitjefferson.wodify.com/OnlineSalesPage/Main?q=TermsOfService" target="_blank" rel="noopener">Terms of Service</a> | <a href="https://crossfitjefferson.wodify.com/OnlineSalesPage/Main?q=PrivacyPolicy" target="_blank" rel="noopener">Privacy Policy</a></p>
 
             <div class="field">
@@ -235,6 +236,7 @@
       if (digits.length === 11 && digits.charAt(0) === '1') digits = digits.slice(1);
       ok = show('errorphone', digits.length !== 10) && ok;
       ok = show('errordateofbirth', form.dateofbirth.value === '') && ok;
+      ok = show('errorsms', !form.subscribe_sms_transactional.checked) && ok;
       ok = show('errorCAPTCHA', !reCaptchaValidated) && ok;
 
       if (!ok) {
