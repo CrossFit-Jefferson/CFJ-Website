@@ -992,3 +992,8 @@ img.coach-photo { display: block; width: 100%; height: auto; object-fit: cover; 
 @media (max-width: 720px) {
   .float-cta { display: inline-flex; }
 }
+
+/* ---------- Programming partners (schedule page) ---------- */
+.prog-logo { height: 110px; display: flex; align-items: center; margin-bottom: var(--s-5); }
+.prog-logo img { max-height: 110px; max-width: 260px; width: auto; height: auto; }
+.prog-for { color: var(--brand-300) !important; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-top: var(--s-1); }
