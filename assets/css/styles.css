@@ -431,8 +431,16 @@ section { padding-block: clamp(3rem, 8vw, 6rem); }
 }
 .page-hero h1 { color: white; }
 .page-hero .lead { color: rgba(255,255,255,0.8); margin-top: var(--s-4); }
-.page-hero .breadcrumb { color: rgba(255,255,255,0.55); font-size: 0.85rem; margin-bottom: var(--s-4); letter-spacing: 0.08em; text-transform: uppercase; }
-.page-hero .breadcrumb a { color: var(--brand-300); }
+/* CFJ logo in the empty right side of the inner-page hero (wide screens only) */
+@media (min-width: 981px) {
+  .page-hero .container { --hero-logo: clamp(240px, 24vw, 340px); position: relative; padding-right: calc(var(--hero-logo) + 5rem); }
+  .page-hero .container::before {
+    content: "";
+    position: absolute; right: clamp(1rem, 4vw, 2rem); top: 50%; transform: translateY(-50%);
+    width: var(--hero-logo); aspect-ratio: 1183 / 645;
+    background: url(../img/cfj-logo-white.png) center / contain no-repeat;
+  }
+}
 
 /* ---------- Cards ---------- */
 .card {
