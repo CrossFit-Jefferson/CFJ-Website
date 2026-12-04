@@ -720,6 +720,15 @@ section { padding-block: clamp(3rem, 8vw, 6rem); }
   font-family: var(--font-display);
   font-size: 4rem;
 }
+img.coach-photo { display: block; width: 100%; height: auto; object-fit: cover; object-position: 50% 20%; background: var(--ink); }
+.coach-owners { max-width: 760px; margin: 0 auto var(--s-5); }
+.coach-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .coach-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 880px) {
+  .coach-owners, .coach-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+  .coach-body { padding: var(--s-4); }
+  .coach h3 { font-size: 1.35rem; }
+}
 .coach-body { padding: var(--s-5); }
 .coach h3 { margin-bottom: var(--s-1); }
 .coach .role { color: var(--brand); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; }

@@ -8,6 +8,7 @@ assets/img/*
 !assets/img/crossfit.jpg
 !assets/img/hyrox.jpg
 !assets/img/strengthhouse.jpg
+!assets/img/coaches/
 
 # Brand source files (logo zips, merch mockups)
 assets/brand/
