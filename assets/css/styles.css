@@ -16,6 +16,7 @@
   --muted-2:    #8b93a1;
 
   --brand:      #d70e1c;       /* logo red */
+  --brand-600:  #bd0d19;
   --brand-700:  #a80812;
   --brand-300:  #ff5560;
   --brand-50:   #fdecee;
@@ -179,11 +180,10 @@ section { padding-block: clamp(2.25rem, 5vw, 4rem); }
 .btn:active { transform: translateY(0); }
 
 .btn-primary {
-  background: var(--brand);
+  background: var(--brand-600);
   color: white;
-  box-shadow: 0 8px 18px rgba(215,14,28, 0.35);
 }
-.btn-primary:hover { background: var(--brand-700); box-shadow: 0 12px 24px rgba(215,14,28, 0.45); }
+.btn-primary:hover { background: var(--brand-700); }
 
 .btn-dark {
   background: var(--ink);
