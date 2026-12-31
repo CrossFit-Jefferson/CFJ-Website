@@ -282,6 +282,10 @@ section { padding-block: clamp(2.25rem, 5vw, 4rem); }
 .nav-links a.is-active::after { transform: scaleX(1); }
 
 .nav-cta { display: flex; gap: var(--s-3); align-items: center; }
+.nav-cta .btn { padding: 0.65rem 1.15rem; font-size: 0.85rem; box-shadow: none; }
+.nav-cta .btn-primary { background: var(--ink); }
+.nav-cta .btn-primary:hover { background: var(--brand); box-shadow: none; }
+.nav-links .nav-mobile-only { display: none; }
 
 .nav-toggle {
   display: none;
@@ -330,6 +334,7 @@ section { padding-block: clamp(2.25rem, 5vw, 4rem); }
   .nav-links.open { transform: translateX(0); }
   .nav-links a { font-size: 1.4rem; font-family: var(--font-display); letter-spacing: 0.04em; }
   .nav-cta .btn-ghost { display: none; }
+  .nav-links .nav-mobile-only { display: block; }
 }
 
 /* ---------- Hero ---------- */
