@@ -120,6 +120,7 @@ small, .small { font-size: 0.875rem; color: var(--muted); }
 .eyebrow.dark { color: var(--ink); }
 
 .text-center { text-align: center; }
+.text-center p { margin-inline: auto; }
 .muted       { color: var(--muted); }
 .no-wrap     { white-space: nowrap; }
 .divider {
