@@ -1010,3 +1010,15 @@ img.coach-photo { display: block; width: 100%; height: auto; object-fit: cover; 
 .prog-logo { height: 110px; display: flex; align-items: center; margin-bottom: var(--s-5); }
 .prog-logo img { max-height: 110px; max-width: 260px; width: auto; height: auto; }
 .prog-for { color: var(--brand-300) !important; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-top: var(--s-1); }
+
+/* ---------- Mobile: center headers ---------- */
+@media (max-width: 768px) {
+  .hero-copy, .page-hero .container { text-align: center; }
+  .hero-copy .lead, .page-hero .lead { margin-left: auto; margin-right: auto; }
+  .hero-cta, .hero-meta { justify-content: center; }
+  .flex-between { flex-direction: column; justify-content: center; text-align: center; }
+  section .reveal:not(.card):not(.form-card):not(.hero-card):not(.step):not(.testimonial) > :is(.eyebrow, h2, .lead) { text-align: center; }
+  section .reveal:not(.card):not(.form-card):not(.hero-card):not(.step):not(.testimonial) > .eyebrow { display: block; }
+  section .reveal:not(.card):not(.form-card):not(.hero-card):not(.step):not(.testimonial) > .divider { margin-left: auto; margin-right: auto; }
+  section .reveal:not(.card):not(.form-card):not(.hero-card):not(.step):not(.testimonial) > .btn { display: flex; width: fit-content; margin-left: auto; margin-right: auto; }
+}
