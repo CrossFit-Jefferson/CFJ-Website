@@ -931,10 +931,12 @@ img.coach-photo { display: block; width: 100%; height: auto; object-fit: cover; 
   grid-template-columns: 1.4fr 1fr 1fr 1fr;
 }
 @media (max-width: 880px) {
-  .site-footer .footer-grid { grid-template-columns: 1fr 1fr; }
+  .site-footer .footer-grid { grid-template-columns: 1fr 1fr 1.3fr; }
+  .site-footer .footer-grid > div:first-child { grid-column: 1 / -1; }
 }
 @media (max-width: 480px) {
-  .site-footer .footer-grid { grid-template-columns: 1fr; }
+  .site-footer .footer-grid { column-gap: var(--s-4); row-gap: var(--s-6); }
+  .site-footer .footer-grid ul { font-size: 0.85rem; }
 }
 .site-footer ul { display: grid; gap: var(--s-2); }
 .site-footer ul a:hover { color: var(--brand); }
