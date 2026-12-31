@@ -571,6 +571,8 @@ section { padding-block: clamp(2.25rem, 5vw, 4rem); }
 .price-features { display: grid; gap: var(--s-2); margin: var(--s-5) 0; }
 .price-features li { display: flex; gap: var(--s-3); color: var(--ink-2); font-size: 0.95rem; }
 .price-features li::before { content: "✓"; color: var(--brand); font-weight: 700; }
+.hours-list li { display: block; text-align: left; }
+.hours-list li::before { margin-right: var(--s-3); }
 
 /* Term + description list (block flow, hanging checkmark) */
 .checks { display: grid; gap: var(--s-3); }
