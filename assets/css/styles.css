@@ -1030,7 +1030,7 @@ img.coach-photo { display: block; width: 100%; height: auto; object-fit: cover; 
   section .reveal:not(.card):not(.form-card):not(.hero-card):not(.step):not(.testimonial) > :is(.eyebrow, h2, .lead) { text-align: center; }
   section .reveal:not(.card):not(.form-card):not(.hero-card):not(.step):not(.testimonial) > .eyebrow { display: block; }
   section .reveal:not(.card):not(.form-card):not(.hero-card):not(.step):not(.testimonial) > .divider { margin-left: auto; margin-right: auto; }
-  section .reveal:not(.card):not(.form-card):not(.hero-card):not(.step):not(.testimonial) > .btn { display: flex; width: fit-content; margin-left: auto; margin-right: auto; }
+  section .reveal:not(.card):not(.price-card):not(.form-card):not(.hero-card):not(.step):not(.testimonial) > .btn { display: flex; width: fit-content; margin-left: auto; margin-right: auto; }
   .site-footer .footer-grid, .site-footer .footer-bottom { text-align: center; }
   .site-footer .footer-brand-text { margin-left: auto; margin-right: auto; }
   .site-footer .social, .site-footer .nav-brand { justify-content: center; }
