@@ -1011,6 +1011,16 @@ img.coach-photo { display: block; width: 100%; height: auto; object-fit: cover; 
 .prog-logo img { max-height: 110px; max-width: 260px; width: auto; height: auto; }
 .prog-for { color: var(--brand-300) !important; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-top: var(--s-1); }
 
+/* ---------- Pricing: side-by-side card groups with their own headers ---------- */
+.price-groups { display: grid; grid-template-columns: 1fr 2fr; gap: var(--s-6); margin-top: var(--s-9); }
+.price-group { display: grid; grid-template-rows: subgrid; grid-row: span 2; row-gap: var(--s-6); }
+.price-group-head { text-align: center; }
+.price-group-head .muted { max-width: 40ch; margin: 0 auto; }
+@media (max-width: 880px) {
+  .price-groups { grid-template-columns: 1fr; row-gap: var(--s-8); }
+  .price-group { grid-row: auto; grid-template-rows: auto; }
+}
+
 /* ---------- Mobile: center headers ---------- */
 @media (max-width: 768px) {
   .hero-copy, .page-hero .container { text-align: center; }
